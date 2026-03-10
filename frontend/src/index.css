@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0f172a;
+    color: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-800/50 backdrop-blur-xl border border-surface-700/50 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-primary-500/30 hover:bg-surface-800/70 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-medium rounded-xl
+           hover:from-primary-500 hover:to-primary-400 active:scale-[0.98]
+           transition-all duration-200 shadow-lg shadow-primary-500/25;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-surface-700 text-surface-200 font-medium rounded-xl
+           hover:bg-surface-600 active:scale-[0.98]
+           transition-all duration-200 border border-surface-600;
+  }
+
+  .btn-danger {
+    @apply px-6 py-2.5 bg-gradient-to-r from-red-600 to-red-500 text-white font-medium rounded-xl
+           hover:from-red-500 hover:to-red-400 active:scale-[0.98]
+           transition-all duration-200 shadow-lg shadow-red-500/25;
+  }
+
+  .btn-success {
+    @apply px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-medium rounded-xl
+           hover:from-emerald-500 hover:to-emerald-400 active:scale-[0.98]
+           transition-all duration-200 shadow-lg shadow-emerald-500/25;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface-800 border border-surface-600 rounded-xl text-surface-200
+           placeholder-surface-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-draft {
+    @apply badge bg-surface-700 text-surface-300;
+  }
+
+  .badge-pending {
+    @apply badge bg-amber-500/20 text-amber-400;
+  }
+
+  .badge-approved {
+    @apply badge bg-emerald-500/20 text-emerald-400;
+  }
+
+  .badge-rejected {
+    @apply badge bg-red-500/20 text-red-400;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+}
